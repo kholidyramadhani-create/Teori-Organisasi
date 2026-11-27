@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan Soal Teori Organisasi</title>
+    <style>
+        /* ===== RESET & VARIABEL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #16a34a;
+            --success-light: #dcfce7;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --gray: #94a3b8;
+            --gray-light: #f1f5f9;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+
+        .dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-light: #1e293b;
+            --success: #22c55e;
+            --success-light: #14532d;
+            --danger: #ef4444;
+            --danger-light: #7f1d1d;
+            --warning: #f59e0b;
+            --warning-light: #713f12;
+            --gray: #64748b;
+            --gray-light: #1e293b;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background var(--transition), color var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #app {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            transition: background var(--transition), box-shadow var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+            background: var(--gray-light);
+            color: var(--text);
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            background: var(--gray-light);
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .header-top h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .header-top h1 small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-left: 8px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .header-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--gray-light);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 12px 0 4px;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 99px;
+            transition: width 0.4s ease;
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+            white-space: pre-line;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--gray-light);
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition), transform 0.15s;
+            font-size: 0.95rem;
+        }
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            transition: background var(--transition), border-color var(--transition);
+        }
+        .option .text {
+            flex: 1;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+        .option.correct .letter {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background: var(--danger-light);
+        }
+        .option.wrong .letter {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .option.disabled {
+            cursor: default;
+        }
+        .option.disabled:hover {
+            border-color: transparent;
+            transform: none;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+        }
+
+        .feedback {
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            margin: 12px 0 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.correct {
+            background: var(--success-light);
+            border-left: 4px solid var(--success);
+            color: var(--success);
+        }
+        .feedback.wrong {
+            background: var(--danger-light);
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+        }
+        .feedback .answer-reveal {
+            font-weight: 600;
+        }
+        .feedback .explanation {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+        }
+
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 8px;
+        }
+        .question-nav .qn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--gray-light);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s;
+            border: 1.5px solid transparent;
+        }
+        .question-nav .qn:hover {
+            transform: scale(1.05);
+        }
+        .question-nav .qn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .question-nav .qn.answered-correct {
+            background: var(--success);
+            color: #fff;
+        }
+        .question-nav .qn.answered-wrong {
+            background: var(--danger);
+            color: #fff;
+        }
+        .question-nav .qn.current {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .setup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 16px;
+        }
+        .mode-tabs .btn {
+            flex: 1;
+            min-width: 100px;
+            justify-content: center;
+        }
+        .mode-tabs .btn.active-mode {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .review-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        .review-item .r-num {
+            font-weight: 700;
+            min-width: 40px;
+            font-size: 0.9rem;
+        }
+        .review-item .r-q {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+        .review-item .r-answer {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .review-item .r-answer.correct {
+            color: var(--success);
+        }
+        .review-item .r-answer.wrong {
+            color: var(--danger);
+        }
+
+        .review-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .header-top h1 {
+                font-size: 1.2rem;
+            }
+            .header-stats {
+                font-size: 0.8rem;
+                gap: 10px;
+            }
+            .question-text {
+                font-size: 0.95rem;
+            }
+            .option {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .mode-tabs .btn {
+                min-width: 60px;
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            .question-nav .qn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.7rem;
+            }
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .result-detail {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .scroll-x {
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--gray-light);
+        }
+
+        /* ===== QRIS STYLING ===== */
+        .qris-section {
+            margin-top: 24px;
+            padding: 24px 20px 20px;
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, var(--surface), var(--gray-light));
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: border-color var(--transition);
+        }
+        .qris-section:hover {
+            border-color: var(--primary);
+        }
+
+        .qris-section .qris-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .qris-section .qris-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .qris-section .qris-image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            padding: 8px;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 220px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .qris-section .qris-image-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .qris-section .qris-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 200px;
+            border-radius: calc(var(--radius-sm) - 2px);
+            background: #fff;
+        }
+
+        .qris-section .qris-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 99px;
+            margin: 10px auto 12px;
+            opacity: 0.4;
+        }
+
+        .qris-section .qris-caption {
+            margin-top: 6px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .qris-section .qris-caption .highlight {
+            background: var(--primary-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .qris-section .qris-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .qris-section {
+                padding: 18px 14px 16px;
+                margin-top: 18px;
+            }
+            .qris-section .qris-image-wrapper {
+                max-width: 160px;
+            }
+            .qris-section .qris-image {
+                max-width: 140px;
+            }
+            .qris-section .qris-caption {
+                font-size: 1.05rem;
+            }
+            .qris-section .qris-title {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+
+        <!-- ===== HEADER ===== -->
+        <div class="card">
+            <div class="header-top">
+                <h1>🏢 Latihan Soal Teori Organisasi <small>135 Soal</small></h1>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span class="header-stats">
+                        <span id="progressText">0/0</span>
+                        <span>|</span>
+                        <span>✅ <span id="correctCount">0</span></span>
+                        <span>❌ <span id="wrongCount">0</span></span>
+                        <span>🎯 <span id="scorePercent">0%</span></span>
+                    </span>
+                    <button class="theme-toggle" id="themeToggle" title="Mode Gelap">🌙</button>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" id="progressFill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- ===== SETUP / MODE ===== -->
+        <div class="card" id="setupPanel">
+            <div class="card-header">
+                <span class="card-title">⚙️ Pengaturan Latihan</span>
+                <span style="font-size:0.85rem;color:var(--text-secondary);">Total soal: <strong id="totalSoalDisplay">135</strong></span>
+            </div>
+
+            <div class="mode-tabs" id="modeTabs">
+                <button class="btn active-mode" data-mode="all">📚 Semua Soal</button>
+                <button class="btn" data-mode="count">🔢 Pilih Jumlah</button>
+                <button class="btn" data-mode="range">📏 Rentang</button>
+                <button class="btn" data-mode="pick">☑️ Pilih Tertentu</button>
+                <button class="btn" data-mode="random">🎲 Acak</button>
+            </div>
+
+            <div id="modeOptions"></div>
+
+            <div class="setup-actions">
+                <button class="btn btn-primary" id="startBtn">🚀 Mulai Latihan</button>
+                <button class="btn btn-outline" id="resetBtn">🔄 Mulai Ulang</button>
+            </div>
+
+            <div style="margin-top:12px;font-size:0.85rem;color:var(--text-secondary);">
+                💡 Pilih mode lalu klik "Mulai Latihan"
+            </div>
+
+            <!-- ===== QRIS SECTION ===== -->
+            <div class="qris-section">
+                <div class="qris-title">
+                    <span class="icon">💳</span> Dukung Perjalanan Ibadah
+                </div>
+                <div class="qris-image-wrapper">
+                    <img src="IMG_2166.PNG" alt="QRIS Gasan Naik Haji" class="qris-image" onerror="this.onerror=null; this.src='https://placehold.co/200x200/2563eb/ffffff?text=QRIS+Gasan+Naik+Haji';" />
+                </div>
+                <div class="qris-divider"></div>
+                <div class="qris-caption">
+                    <span class="highlight">Gasan Naik Haji</span>
+                </div>
+                <div class="qris-sub">🔹 Scan QRIS untuk berdonasi 🔹</div>
+            </div>
+        </div>
+
+        <!-- ===== PANEL SOAL ===== -->
+        <div class="card hidden" id="questionPanel">
+            <div class="flex-between mb-8">
+                <div>
+                    <span class="question-number" id="qNumDisplay">Soal 1</span>
+                    <span style="margin-left:8px;font-size:0.85rem;color:var(--text-secondary);" id="qIndexDisplay">1 / 135</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-outline" id="prevBtn">◀ Sebelum</button>
+                    <button class="btn btn-sm btn-outline" id="nextBtn">Berikut ▶</button>
+                </div>
+            </div>
+
+            <div class="question-text" id="questionText">Loading...</div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="feedback" id="feedback">
+                <div class="answer-reveal" id="feedbackAnswer"></div>
+                <div class="explanation" id="feedbackExplanation"></div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-success" id="nextQuestionBtn" disabled>➡️ Soal Berikutnya</button>
+                <button class="btn btn-outline" id="reviewToggleBtn">📋 Review</button>
+                <button class="btn btn-outline" id="restartFromQuestionBtn" style="color:var(--danger);border-color:var(--danger);">🔄 Mulai Ulang Latihan</button>
+            </div>
+
+            <div class="scroll-x mt-12">
+                <div class="question-nav" id="questionNav"></div>
+            </div>
+        </div>
+
+        <!-- ===== PANEL REVIEW ===== -->
+        <div class="card hidden" id="reviewPanel">
+            <div class="card-header">
+                <span class="card-title">📋 Review Jawaban</span>
+                <button class="btn btn-sm btn-outline" id="closeReviewBtn">✕ Tutup</button>
+            </div>
+            <div class="review-filter">
+                <button class="btn btn-sm btn-outline active-review-filter" data-filter="all">Semua</button>
+                <button class="btn btn-sm btn-outline" data-filter="correct">✅ Benar</button>
+                <button class="btn btn-sm btn-outline" data-filter="wrong">❌ Salah</button>
+                <button class="btn btn-sm btn-outline" data-filter="unanswered">⬜ Belum</button>
+            </div>
+            <div id="reviewList"></div>
+        </div>
+
+        <!-- ===== PANEL HASIL ===== -->
+        <div class="card hidden" id="resultPanel">
+            <div class="text-center">
+                <div style="font-size:3rem;margin-bottom:8px;">🏆</div>
+                <div class="result-score" id="finalScore">0%</div>
+                <div class="result-detail">
+                    ✅ Benar: <span id="finalCorrect">0</span> &nbsp;|&nbsp; ❌ Salah: <span id="finalWrong">0</span>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="retryWrongBtn">🔁 Kerjakan Ulang Soal Salah</button>
+                    <button class="btn btn-outline" id="resultResetBtn">🔄 Mulai Ulang</button>
+                </div>
+                <div style="margin-top:20px;">
+                    <button class="btn btn-outline" id="resultReviewBtn">📋 Lihat Review</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  1. DATA SOAL (135 SOAL TEORI ORGANISASI LENGKAP)
+        // ============================================================
+        const MASTER_QUESTIONS = [
+            { id: 1, question: "Menurut Jones, faktor dimensi dari organisasi sebagai alat untuk menciptakan nilai tambah. Upaya penciptaan nilai tambah berkaitan dengan faktor....\n1. teknologi\n2. inovasi\n3. enterpreunership", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Upaya penciptaan nilai tambah dalam organisasi melibatkan gabungan faktor teknologi, inovasi, dan kewirausahaan (entrepreneurship)." },
+            { id: 2, question: "Pengertian konsep organisasi mengandung unsur adanya keterikatan yang bersifat....", type: 'mcq',
+                options: ["tanpa sadar", "tidak teridentifikasi jelas", "terus-menerus", "sementara (temporary)"], correct: 2,
+                explanation: "Organisasi dibentuk atas dasar keterikatan dan koordinasi yang relatif permanen/terus-menerus demi mencapai tujuan bersama." },
+            { id: 3, question: "Alasan penting keberadaan budaya organisasi dalam bahasan teori organisasi adalah budaya organisasi mempengaruhi....", type: 'mcq',
+                options: ["besaran gaji yang diterima oleh anggota organisasi", "bagaimana hubungan personal dalam kerja organisasi", "pencarian sumber daya keuangan", "kalkulasi manajer menghitung keuntungan dan kerugian produksi dalam organisasi"], correct: 1,
+                explanation: "Budaya organisasi menyediakan sistem norma dan nilai yang memandu interaksi serta hubungan personal antar anggota kerja." },
+            { id: 4, topic: "Perilaku Organisasi", question: "Perilaku kelompok yang menjadi topik utama dalam perilaku organisasi adalah....", type: 'mcq',
+                options: ["persepsi", "motivasi", "kepemimpinan", "kepribadian"], correct: 2,
+                explanation: "Kepemimpinan (leadership) adalah salah satu topik utama pemetaan perilaku pada level kelompok dalam studi Perilaku Organisasi." },
+            { id: 5, question: "Bahasan yang memuat penjelasan praktek manajemen dan bagaimana para manajer berperilaku dalam melaksanakan pekerjaannya adalah bahasan....", type: 'mcq',
+                options: ["pengembangan organisasi", "perilaku organisasi", "teori organisasi", "teori manajemen"], correct: 1,
+                explanation: "Perilaku Organisasi (Behavioral Approach) mempelajari bagaimana individu, kelompok, serta tindakan manajer beroperasi di dalam organisasi." },
+            { id: 6, question: "Dalam teori organisasi, komponen dasar yang mempengaruhi aspek operasional organisasi seperti bagaimana tujuan dirumuskan, bagaimana pekerjaan dibentuk, bagaimana melaksanakan hubungan personal, dan bagaimana membentuk perilaku organisasi adalah....", type: 'mcq',
+                options: ["budaya organisasi", "teknologi", "ukuran organisasi", "kebijakan"], correct: 0,
+                explanation: "Budaya organisasi adalah komponen dasar dasar pemetaan filosofi kerja, pola perilaku, dan operasionalisasi hubungan internal." },
+            { id: 7, question: "Dalam rangkaian building block organization, proses-proses dalam organisasi menyangkut unsur-unsur berikut ini....\n1. kepemimpinan\n2. pembuatan keputusan\n3. konflik dan negosiasi", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Proses organisasi mencakup mekanisme dinamika internal seperti kepemimpinan, proses pengambilan keputusan, serta pengelolaan konflik & negosiasi." },
+            { id: 8, question: "Bentuk geometris dari pembagian kerja dan rangkaian hierarki hubungan disebut...", type: 'mcq',
+                options: ["lingkungan organisasi", "strategi organisasi", "struktur organisasi", "sistem organisasi"], correct: 2,
+                explanation: "Struktur organisasi didefinisikan sebagai pola pembagian kerja dan kerangka hierarki kewenangan formal." },
+            { id: 9, question: "Dalam building block organization, digambarkan bahwa organisasi menerima masukan dari lingkungan dan kemudian diproses dalam organisasi. Fungsi proses organisasi adalah....", type: 'mcq',
+                options: ["mengolah input menjadi output", "berhubungan dengan lingkungan organisasi", "menguatkan motivasi", "membatasi internal organisasi dengan lingkungan makro"], correct: 0,
+                explanation: "Proses transformasi organisasi bertugas mengkonversi masukan (inputs) dari lingkungan menjadi keluaran (outputs)." },
+            { id: 10, question: "Salah satu tanda organisasi berada pada tahap kebersamaan adalah....", type: 'mcq',
+                options: ["munculnya peraturan formal", "mulainya pembentukan visi", "mulai stabilnya organisasi", "adanya perputaran pegawai tinggi"], correct: 1,
+                explanation: "Tahap kebersamaan (collectivity stage) ditandai dengan munculnya komitmen, semangat kelompok, serta mulai dirumuskannya visi dan arah misi." },
+            { id: 11, question: "Dalam perspektif daur hidup, tahapan dimana ada penekanan inovasi untuk efisiensi dan stabilitas yang tinggi yang ditandai dengan adanya pengelompokan-pengelompokan senior-yunior adalah tahap ....", type: 'mcq',
+                options: ["kewirausahaan", "kebersamaan", "kemunduran", "formalisasi dan kontrol"], correct: 3,
+                explanation: "Tahap formalisasi dan kontrol menekankan pada pelembagaan aturan, prosedur standar, efisiensi, dan stabilisasi hierarki." },
+            { id: 12, question: "Salah satu tanda organisasi berada pada tahap kewiraswastaan adalah adanya aktivitas organisasi yang berkaitan dengan....", type: 'mcq',
+                options: ["kebebasan yang luas untuk melakukan inovasi", "mulai adanya standarisasi", "pembagian kerja yang spesifik", "mulai pembentukan visi"], correct: 0,
+                explanation: "Tahap awal kewirausahaan (entrepreneurial stage) didominasi kebebasan berinovasi, pencarian pasar, dan keluwesan bertindak." },
+            { id: 13, question: "Penyebab munculnya krisis kepemimpinan adalah....", type: 'mcq',
+                options: ["setiap anggota organisasi memiliki otonomi yang terlalu besar dalam pengambilan keputusan", "beberapa butir anggaran dasar organisasi bertentangan dengan kemauan kelompok mayoritas", "inovasi besar-besaran", "penggunaan teknologi komunikasi"], correct: 0,
+                explanation: "Krisis kepemimpinan timbul ketika pertumbuhan organisasi membuat Otonomi individual berlebih tanpa adanya struktur pengarah yang jelas." },
+            { id: 14, question: "Krisis dalam organisasi yang muncul akibat adanya peraturan-peraturan dan proses baru yang dibuat untuk membatasi kebebasan anggota organisasi, sehingga pengambilan keputusan tersentralisasi dan formal adalah krisis....", type: 'mcq',
+                options: ["otonomi", "kontrol", "komunikasi", "kepemimpinan"], correct: 0,
+                explanation: "Krisis otonomi muncul karena anggota merindukan kebebasan awal akibat terlalu ketatnya sentralisasi dan aturan baru." },
+            { id: 15, question: "Krisis yang muncul akibat terlalu kompleksnya organisasi sehingga mekanisme koordinasi menjadi rumit adalah....", type: 'mcq',
+                options: ["banyaknya aturan yang membingungkan (red tape)", "krisis otonomi", "krisis kepemimpinan", "krisis kontrol"], correct: 0,
+                explanation: "Kompleksitas yang melahirkan birokrasi berlebih memicu timbulnya krisis prosedur/aturan rumit (red tape crisis)." },
+            { id: 16, question: "Efektivitas organisasi sangat ditentukan oleh desain....", type: 'mcq',
+                options: ["struktur", "lingkungan", "insentif", "sumber daya manusia"], correct: 0,
+                explanation: "Desain struktur organisasi yang tepat menjamin keselarasan antara tugas, kewenangan, dan pengolahan sumber daya." },
+            { id: 17, question: "Saling pengertian, pengawasan langsung, standarisasi proses kerja, standarisasi output, serta standarisasi keterampilan dan pengetahuan adalah mekanisme....", type: 'mcq',
+                options: ["integrasi", "koordinasi", "manajemen pengetahuan", "sistem tertutup"], correct: 1,
+                explanation: "Menurut Mintzberg, kelima hal tersebut merupakan 5 mekanisme dasar koordinasi organisasi." },
+            { id: 18, question: "Organisasi akan efektif jika diferensiasi mampu menghasilkan....\n1. kriteria penilaian efektivitas yang akurat\n2. desain hierarki kewenangan\n3. pengelompokan tugas yang tepat", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 1,
+                explanation: "Diferensiasi yang sukses tecermin dari pengelompokan tugas yang pas serta kejelasan hierarki kewenangan penanggung jawabnya." },
+            { id: 19, question: "Variabel yang memengaruhi efektivitas organisasi dari aspek karakteristik pegawai, adalah....", type: 'mcq',
+                options: ["struktur", "teknologi", "prestasi kerja", "peraturan pemerintah"], correct: 2,
+                explanation: "Prestasi kerja (performance) pegawai merupakan variabel karakteristik individu karyawan yang memicu efektivitas." },
+            { id: 20, question: "Variabel yang dapat memengaruhi efektivitas organisasi, yaitu....\n1. karakteristik organisasi seperti struktur dan teknologi\n2. karakteristik lingkungan, seperti ekonomi, sosial, dan peraturan pemerintah\n3. karakteristik pegawai seperti prestasi kerja", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Efektivitas organisasi dipengaruhi oleh integrasi faktor internal organisasi, dinamika lingkungan makro, dan kinerja SDM." },
+            { id: 21, question: "Efektivitas organisasi dipengaruhi secara kuat oleh....", type: 'mcq',
+                options: ["struktur organisasi yang kuat", "pendanaan yang kuat", "lembaga pendidikan dan latihan yang modern", "besarnya pemerataan kesempatan bekerja bagi tenaga lokal"], correct: 0,
+                explanation: "Struktur organisasi yang dirancang secara tepat dan solid menjadi penopang utama efektivitas pencapaian tujuan." },
+            { id: 22, question: "Perbedaan pendekatan pengukuran efektivitas organisasi antara pendekatan sistem dengan pendekatan pencapaian tujuan, adalah pada pendekatan pencapaian tujuan....", type: 'mcq',
+                options: ["mengabaikan pengukuran output sedangkan pendekatan sistem hanya mengukur output sistem", "mengabaikan cara mengejar tujuan sedangkan pendekatan sistem justru mencoba mengukur cara mencapai tujuan", "mengukur efektivitas organisasi dalam memperoleh input termasuk biaya untuk memperolehnya, sedangkan pendekatan sistem hanya mengukur hasil akhir kinerja organisasi", "mengukur efektivitas organisasi dari cara organisasi memproses input yang diukur sedangkan pendekatan sistem hanya mengukur hasil akhir kinerja organisasi"], correct: 1,
+                explanation: "Pendekatan pencapaian tujuan berfokus pada hasil akhir (outputs), sedangkan pendekatan sistem memperhatikan proses dan cara pencapaiannya." },
+            { id: 23, question: "Meningkatkan koordinasi dan motivasi pekerja merupakan salah satu tujuan pengukuran keefektifan organisasi berdasarkan pendekatan", type: 'mcq',
+                options: ["sumber eksternal", "sistem internal", "teknis", "operasional"], correct: 1,
+                explanation: "Pendekatan sistem internal mengukur kesehatan organisasi melalui efisiensi internal, harmonisasi kerja, dan keterlibatan pegawai." },
+            { id: 24, question: "Pendekatan yang mengukur efektivitas organisasi melalui evaluasi kemampuan organisasi dalam mengkonversi keterampilan dan sumber-sumber menjadi barang dan jasa secara efisien adalah ciri khas pendekatan....", type: 'mcq',
+                options: ["sistem eksternal", "sistem internal", "konstitusi strategis", "teknis"], correct: 3,
+                explanation: "Pendekatan teknis mengukur efektivitas dari produktivitas serta efisiensi mekanisme pengkonversian input menjadi output." },
+            { id: 25, question: "Upaya sistematis membagi pekerjaan menjadi unit-unit fungsional disebut sebagai proses....", type: 'mcq',
+                options: ["sentralisasi", "integrasi", "division of labor", "koordinasi"], correct: 2,
+                explanation: "Division of labor (pembagian kerja) memecah pekerjaan kompleks menjadi tugas-tugas terspesialisasi." },
+            { id: 26, question: "Dasar pemikiran Aliran Klasik adalah....", type: 'mcq',
+                options: ["mekanisme sistem karier yang bagus", "kreativitas pegawai untuk inovasi", "rasionalitas upah dan gaji bagi pegawainya", "teknik-teknik yang rasional yang mendukung struktur"], correct: 3,
+                explanation: "Teori Klasik mendasarkan pandangannya pada rasionalitas formal, struktur mekanistik, dan efisiensi logis." },
+            { id: 27, question: "Menurut Weber rasionalitas pengambilan keputusan akan mempertinggi...", type: 'mcq',
+                options: ["loyalitas karyawan", "tuntutan pendidikan yang tinggi bagi manajer", "upah karyawan", "efisiensi"], correct: 3,
+                explanation: "Max Weber menegaskan birokrasi rasional dirancang untuk mencapai efisiensi organisasi tingkat tertinggi." },
+            { id: 28, question: "Fokus utama aliran perilaku adalah....", type: 'mcq',
+                options: ["jaringan organisasi", "jaringan hubungan kemanusiaan antara organisasi dengan pihak di luar organisasi", "organisasi pada level mikro", "organisasi pada level makro"], correct: 2,
+                explanation: "Aliran perilaku berfokus pada level mikro, seperti psikologi individu, motivasi, dan hubungan antarpribadi dalam kerja." },
+            { id: 29, question: "Aliran dalam teori organisasi yang menitikberatkan perhatiannya pada masalah kepemimpinan, motivasi, dinamika kelompok, dan hubungan antarmanusia adalah aliran....", type: 'mcq',
+                options: ["klasik", "perilaku", "sistem", "kontingensi"], correct: 1,
+                explanation: "Aliran Perilaku (Behavioral/Human Relations School) memprioritaskan aspek kepemimpinan, motivasi, dan dinamika sosial." },
+            { id: 30, question: "Menurut Maslow, kebutuhan manusia untuk menunjukkan dirinya adalah kebutuhan....", type: 'mcq',
+                options: ["aktualisasi diri", "biologis", "keamanan", "sosial"], correct: 0,
+                explanation: "Kebutuhan puncak hirarki Maslow adalah aktualisasi diri (self-actualization), yaitu pemenuhan potensi diri sepenuhnya." },
+            { id: 31, question: "Menurut konsep teori sistem, organisasi adalah....", type: 'mcq',
+                options: ["sebagai kesatuan yang utuh dan tak terbagi-bagi", "terdiri dari bagian-bagian tetapi masing-masing tidak dapat bekerja sendiri", "organisasi sebagai sistem yang saling lepas dan tak berhubungan", "terdiri bagian-bagian yang integral yang masing-masing dapat bekerja sendiri"], correct: 1,
+                explanation: "Teori sistem melihat organisasi sebagai interdepensi subsistem-subsistem yang saling tergantung dan tidak terpisahkan." },
+            { id: 32, question: "Salah satu alasan mengapa pendekatan teori sistem umum digunakan analis adalah dengan digunakannya teori sistem umum, analisis organisasi dapat menganalisis....", type: 'mcq',
+                options: ["desain organisasi yang akan disusun berdasarkan lingkungan yang berubah", "fleksibilitas dan adaptabilitas dalam proses pengambilan keputusan", "hubungan organisasi dengan lingkungannya dan hubungan antarorganisasi", "lingkungan yang stabil atau dinamis"], correct: 2,
+                explanation: "Pendekatan sistem mempermudah analisis transaksi interaktif antara organisasi dan suprasistem lingkungannya." },
+            { id: 33, question: "Pendekatan Sistem membantu para analis untuk menemukan keseimbangan yang diperlukan oleh organisasi dalam berhubungan dengan....", type: 'mcq',
+                options: ["konsep organisasi ideal", "lingkungan", "perangkat lunak sistem informasi", "tujuan organisasi"], correct: 1,
+                explanation: "Keseimbangan dinamis (homeostasis) dicapai melalui adaptasi konstan organisasi terhadap lingkungannya." },
+            { id: 34, question: "Dalam lingkungan yang dinamis organisasi akan memilih struktur organisasi yang ditandai dengan adanya dominannya ....", type: 'mcq',
+                options: ["komunikasi horizontal", "kewenangan terpusat", "alir komunikasi vertikal", "pengendalian melalui prosedur dan aturan yang ketat"], correct: 0,
+                explanation: "Lingkungan dinamis menuntut keluwesan (organis), yang memprioritaskan komunikasi horizontal lateral antar tim." },
+            { id: 35, question: "Kelemahan utama aliran kontingensi adalah....", type: 'mcq',
+                options: ["tidak mampu menyesuaikan diri dengan perubahan lingkungan", "organisasi dipandang sebagai sistem yang paling utama (superior)", "organisasi dipandang sebagai sistem yang pasif yang hanya tergantung pada lingkungan semata", "organisasi tidak dipandang sebagai sistem sehingga lingkungan tidak dapat di masukkan sebagai komponen organisasi"], correct: 2,
+                explanation: "Kritik atas aliran kontingensi adalah sikap deterministik yang menempatkan organisasi terlalu pasif mengikuti lingkungan." },
+            { id: 36, question: "Aliran kontingensi menggunakan prinsip organisasi sebagai sistem....", type: 'mcq',
+                options: ["tertutup", "terbuka", "mati", "mandiri terpisah dari lingkungan"], correct: 1,
+                explanation: "Teori kontingensi berdasar pada paradigma sistem terbuka (open system) yang saling mempengaruhi dengan lingkungan." },
+            { id: 37, question: "Model yang dikembangkan oleh pendekatan sistem dianggap terlalu menyederhanakan masalah sehingga mengakibatkan....", type: 'mcq',
+                options: ["kesederhanaan ini justru menjadi keunggulan pendekatan sistem", "masalah menjadi sederhana sehingga penanganan menjadi lebih mudah", "banyak realitas yang tidak terekam dalam model", "tidak ada masalah apa pun dengan penyederhanaan masalah dalam penyusunan model analitis"], correct: 2,
+                explanation: "Abstraksi berlebihan dalam model sistem berisiko mengabaikan variabel realitas mikro yang kompleks." },
+            { id: 38, question: "Entropi negatif dalam organisasi, menurut pandangan sistem terbuka, artinya organisasi....", type: 'mcq',
+                options: ["melakukan perbaikan terus menerus dilakukan, tetapi harus dengan bantuan organisasi lain", "memiliki kemampuan untuk memperbaiki dirinya sendiri", "tidak memiliki kemampuan untuk memperbaiki dirinya sendiri", "tidak perlu memperbaiki dirinya sendiri"], correct: 1,
+                explanation: "Entropi negatif (negative entropy) mengacu pada kemampuan sistem terbuka mengimpor energi dari luar untuk memperbaiki kelangsungan hidupnya." },
+            { id: 39, question: "Organisasi Negara Kesatuan Republik Indonesia (NKRI) dipandang sebagai sebuah sistem terbuka karena NKRI selalu berhubungan dengan lingkungan internasional atau global. Lingkungan tersebut berkedudukan sebagai....", type: 'mcq',
+                options: ["intrasistem", "subsistem", "supra sistem", "sistem"], correct: 2,
+                explanation: "Lingkungan makro/global yang menaungi suatu sistem organisasi berposisi sebagai supra sistem." },
+            { id: 40, question: "Pengelompokan tugas-tugas ke dalam kategori berdasarkan wilayah kerja disebut diferensiasi....", type: 'mcq',
+                options: ["spasial", "vertikal", "horizontal", "formal"], correct: 0,
+                explanation: "Diferensiasi spasial (spasial) merujuk pada sebaran geografis dari fasilitas, kantor, dan tugas organisasi." },
+            { id: 41, question: "Untuk organisasi yang melakukan pekerjaan yang berbeda setiap harinya, pekerjaan dan strukturnya cukup kompleks serta pengambilan keputusan terdesentralisasi maka sebaiknya struktur organisasi yang dipilih adalah....", type: 'mcq',
+                options: ["mekanis", "birokratis", "sederhana", "organis"], correct: 3,
+                explanation: "Struktur organis (organic structure) sangat cocok untuk pekerjaan non-rutin, kompleks, dan terdesentralisasi." },
+            { id: 42, question: "Mekanisme integrasi yang menyatukan unit-unit terspesialisasi yang dilakukan secara temporer dan bertemu hanya untuk mengkoordinasikan kegiatan lintas fungsi merupakan bentuk mekanisme....", type: 'mcq',
+                options: ["hierarki kewenangan", "kontak langsung", "gugus tugas", "departemen dengan tugas khusus"], correct: 2,
+                explanation: "Gugus tugas (task force) adalah komite sementara yang dibentuk untuk menyelesaikan isu spesifik lintas departemen." },
+            { id: 43, question: "Menurut Mintzberg pihak jajaran manajemen organisasi yang bertanggung jawab atas pelatihan anggota organisasi dan melakukan analisis sekaligus standarisasi atas pekerjaan dalam organisasi adalah...", type: 'mcq',
+                options: ["strategic apex", "middle line", "technostructure", "operating core"], correct: 2,
+                explanation: "Technostructure diisi para analis dan staf ahli yang bertugas menetapkan standar dan pelatihan kerja." },
+            { id: 44, question: "Umumnya manajer memilih satu pilihan desain adalah karena....", type: 'mcq',
+                options: ["adanya tekanan yang begitu kuat dari lingkungan yang memaksa manajer menyesuaikan struktur dengan kondisi lingkungan", "keinginan untuk mempengaruhi lingkungan", "keinginan untuk terpisah dari lingkungan", "pengaruh politik dari pemerintah"], correct: 0,
+                explanation: "Tekanan lingkungan (environmental pressures) memaksa manajer menyesuaikan desain struktur agar selaras." },
+            { id: 45, question: "Jika unit pendukung dalam organisasi banyak diisi oleh para spesialis atau staf ahli yang bertanggung jawab memberikan jasa atau dukungan tidak langsung kepada organisasi sehingga mekanisme koordinasi yang sering diterapkan adalah standarisasi....", type: 'mcq',
+                options: ["proses kerja", "keahlian", "Keluaran (output)", "alur komunikasi"], correct: 1,
+                explanation: "Keterlibatan spesialis/staf profesional mengandalkan standarisasi keahlian (skills standardization) sebagai koordinasi." },
+            { id: 46, question: "Struktur organisasi yang sesuai untuk organisasi yang memiliki tugas-tugas yang dapat dirasionalisasi, sederhana, pekerjaan-pekerjaan rutin (repetitive) dengan alir pekerjaan secara horizontal yang dihubungkan dengan garis koordinasi yang mengalir ke atas dan ke bawah melalui rantai komando adalah....", type: 'mcq',
+                options: ["birokrasi profesional", "birokrasi mesin", "divisional", "sederhana"], correct: 1,
+                explanation: "Birokrasi mesin (machine bureaucracy) ideal untuk tugas-tugas terstandarisasi, rutin, efisien, dan hierarkis." },
+            { id: 47, question: "Dalam birokrasi profesional, elemen yang memperoleh peran lebih besar dibanding yang lainnya adalah elemen....", type: 'mcq',
+                options: ["middle line", "operating core", "technostructure", "supporting staff"], correct: 1,
+                explanation: "Birokrasi profesional menempatkan para praktisi inti di operating core (misal: dosen, dokter) sebagai pemegang keahlian kunci." },
+            { id: 48, question: "Untuk desain birokrasi profesional, operating core di universitas adalah....", type: 'mcq',
+                options: ["petugas bagian administrasi internal", "mahasiswa", "dosen", "pejabat struktural"], correct: 2,
+                explanation: "Di universitas, dosen merupakan pelaksana tugas teknis inti (operating core) pengajaran dan penelitian." },
+            { id: 49, question: "Pilihan desain struktur yang tepat suatu organisasi (pabrik, kantor pusat, kantor pemasaran, kantor pengolahan data dan lainnya) yang sistem teknisnya dapat dipecah-pecah menjadi bagian-bagian yang saling lepas satu sama lain sehingga tidak tergantung satu sama lain dengan bagian lainnya adalah....", type: 'mcq',
+                options: ["birokrasi profesional", "struktur divisional", "struktur matriks", "struktur jaringan"], correct: 1,
+                explanation: "Struktur divisional membagi unit kerja berdasarkan unit semi-otonom yang independen." },
+            { id: 50, question: "Semakin tua umur organisasi biasanya organisasi akan melakukan intervensi yang akan melahirkan....", type: 'mcq',
+                options: ["divisionalisasi", "kekuasaan", "sentralisasi", "struktur organisasi sederhana"], correct: 0,
+                explanation: "Seiring bertambah usia dan ukuran, organisasi cenderung melakukan spesialisasi dan pembentukan divisi (divisionalisasi)." },
+            { id: 51, question: "Contoh dari carbon copy bureaucracy atau memindahkan begitu saja desain suatu divisi untuk diterapkan pada divisi/region lain (divisionalisasi) adalah penerapan desain organisasi....", type: 'mcq',
+                options: ["pendidikan tinggi jarak jauh dengan pendidikan tinggi konvensional", "desa yang seragam di seluruh Indonesia", "tiap-tiap perusahaan swasta di seluruh dunia", "tiap-tiap perusahaan keluarga di seluruh dunia"], correct: 1,
+                explanation: "Penerapan uniformitas struktur desa secara seragam di Indonesia di masa lalu merupakan contoh carbon copy bureaucracy." },
+            { id: 52, question: "Struktur organisasi yang disusun dengan menggabungkan struktur fungsional dengan struktur produk adalah struktur....", type: 'mcq',
+                options: ["divisi produk fungsional", "organisasi campuran", "matriks", "tim produk fungsional"], correct: 2,
+                explanation: "Struktur matriks mengombinasikan rantai komando fungsional dan proyek/produk." },
+            { id: 53, question: "Bentuk struktur yang menggabungkan garis komando fungsional dan garis komando berbasis produk/proyek secara simultan adalah struktur....", type: 'mcq',
+                options: ["birokrasi profesional", "divisional", "matriks", "jaringan"], correct: 2,
+                explanation: "Penggabungan komando ganda (fungsional dan produk) mendefinisikan struktur matriks." },
+            { id: 54, question: "Struktur organisasi yang mengembangkan kontrolnya dengan menggunakan mekanisme integrasi pembentukan tim, merupakan ciri struktur organisasi....", type: 'mcq',
+                options: ["matriks", "divisional", "jaringan tanpa batas yang ditentukan", "sederhana"], correct: 0,
+                explanation: "Struktur matriks bergantung pada tim-tim kerja lintas fungsi (cross-functional teams) untuk mengontrol integrasi." },
+            { id: 55, question: "Pada struktur jaringan, setelah pekerjaan proyek selesai maka konsekuensi pada struktur jaringan dengan rekan-rekan proyek tersebut adalah....\n1. struktur organisasi dapat berubah bentuk\n2. mengganti kepemimpinan yang otoriter ke pemimpinan yang ahli\n3. berganti pasangan (partner)", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 2,
+                explanation: "Dalam jaringan fleksibel, penyelesaian proyek memicu rekonfigurasi bentuk dan pertukaran mitra kerja." },
+            { id: 56, question: "Bentuk organisasi jaringan dicirikan oleh", type: 'mcq',
+                options: ["garis vertikal lurus", "piramida dengan puncak yang tinggi", "piramida dengan puncak yang rendah", "tidak tetap, tergantung kontrak"], correct: 3,
+                explanation: "Organisasi jaringan bersifat sangat fluid, konfigurasinya berubah menyesuaikan kesepakatan kontrak." },
+            { id: 57, question: "Pada organisasi jaringan, kesepakatan antara dua atau lebih perusahaan untuk bekerja sama dengan berbagi atau bertukar sumber daya dan pasar dari produk-produknya merupakan bentuk dari....", type: 'mcq',
+                options: ["aliansi strategis", "hubungan kemitraan organisasi bersama-sama suplier, distributor atau perusahaan dengan tujuan untuk memproduksi barang dan jasa serta pasar", "kooptasi", "boundary spanning"], correct: 0,
+                explanation: "Strategic alliance (aliansi strategis) adalah kerjasama formal antarentitas untuk saling berbagi kapabilitas dan pasar." },
+            { id: 58, question: "Pada akhir abad ke-20, perubahan lingkungan ditandai dengan adanya transformasi budaya material, yang mana pekerjaan-pekerjaan diorganisasikan melalui....", type: 'mcq',
+                options: ["pendidikan konvensional", "teknologi informasi", "industrialisasi", "modal fisik"], correct: 1,
+                explanation: "Revolusi digital abad ke-20 mendasarkan organisasi kerja pada jaringan teknologi informasi." },
+            { id: 59, question: "Menurut Gareth R. Jones, sekumpulan kekuatan yang mengelilingi organisasi yang secara potensial akan mempengaruhi kinerja organisasi dan kemampuan organisasi dalam mencari sumber daya yang langka adalah definisi atau pengertian dari....", type: 'mcq',
+                options: ["budaya", "lingkungan", "teknologi", "struktur"], correct: 1,
+                explanation: "Gareth R. Jones mendefinisikan lingkungan organisasi (organizational environment) sebagai elemen-elemen di luar batas organisasi yang mempengaruhi kinerjanya." },
+            { id: 60, question: "Perubahan sistem nilai dalam masyarakat didorong oleh adanya perkembangan yang sangat cepat dari bidang....", type: 'mcq',
+                options: ["kewirausahaan", "pendidikan masyarakat", "strata sosial", "teknologi informasi"], correct: 3,
+                explanation: "Teknologi informasi mengakselerasi difusi nilai, perubahan pola komunikasi, dan norma sosial masyarakat." },
+            { id: 61, question: "Lingkungan global dan teknologi, secara tepat termasuk kategori lingkungan....", type: 'mcq',
+                options: ["umum", "khusus", "tertutup", "organisasi"], correct: 0,
+                explanation: "Faktor makro seperti tren global dan kemajuan teknologi adalah komponen lingkungan umum (general environment)." },
+            { id: 62, question: "Antara lingkungan umum dan organisasi dijembatani oleh lingkungan....", type: 'mcq',
+                options: ["ekonomi", "khusus", "internal organisasi", "politik"], correct: 1,
+                explanation: "Lingkungan khusus (specific/task environment) menghubungkan tekanan lingkungan umum secara langsung ke organisasi." },
+            { id: 63, question: "Wujud lingkungan umum terdiri dari kekuatan-kekuatan, antara lain....\n1. teknologi\n2. politik\n3. lingkungan global", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Teknologi, politik, dan dinamika global merupakan kekuatan makro dalam lingkungan umum." },
+            { id: 64, question: "Kompleksitas lingkungan akan memicu munculnya....", type: 'mcq',
+                options: ["fleksibilitas organisasi dalam menghadapi perubahan lingkungan", "ketidakpastian bagi organisasi", "keselarasan bagi organisasi", "transparansi informasi bagi organisasi"], correct: 1,
+                explanation: "Meningkatnya kompleksitas dan heterogenitas elemen lingkungan menimbulkan ketidakpastian (environmental uncertainty)." },
+            { id: 65, question: "Jika suatu lingkungan organisasi bersifat stabil dan kompleksitas lingkungan tinggi maka lingkungan tersebut memiliki tingkat ketidakpastian....", type: 'mcq',
+                options: ["agak rendah", "rendah", "agak tinggi", "tinggi"], correct: 0,
+                explanation: "Lingkungan yang stabil meskipun kompleks (banyak elemen tetapi tidak banyak berubah) berada pada tingkat ketidakpastian agak rendah (low-moderate)." },
+            { id: 66, question: "Untuk menghadapi lingkungan dengan tingkat kompleksitas tinggi sehingga sulit memperoleh informasi tentang lingkungan maka organisasi perlu membentuk...", type: 'mcq',
+                options: ["komisi pengarah (steering comitte)", "unit peredam atau unit penyangga (buffer unit)", "unit layanan depan (front office)", "unit pengolah (back office)"], correct: 1,
+                explanation: "Buffer units (unit penyangga) menyerap fluktuasi ketidakpastian lingkungan agar inti produksi tetap stabil." },
+            { id: 67, question: "Lingkungan khusus mengacu kepada konstituen organisasi berupa....", type: 'mcq',
+                options: ["jaringan organisasi yang turut berpengaruh langsung kepada operasi organisasi", "jaringan organisasi yang tidak terkait langsung dengan pencapaian tujuan organisasi", "jaringan komunikasi eksternal yang berada di sekitar organisasi dan tidak berpengaruh langsung kepada kepemimpinan organisasi", "pemerintah dan kebijakan nasional yang berpengaruh kepada organisasi"], correct: 0,
+                explanation: "Lingkungan khusus mencakup aktor eksternal (pemasok, pesaing, pelanggan) yang berdampak langsung pada operasional." },
+            { id: 68, question: "Meningkatnya harga minyak dunia mendorong pemerintah untuk melakukan konversi BBM ke bahan bakar gas adalah contoh lingkungan....", type: 'mcq',
+                options: ["ekonomi", "politik", "hukum", "sosial"], correct: 0,
+                explanation: "Fluktuasi harga komoditas dan biaya energi termasuk dalam dimensi lingkungan ekonomi." },
+            { id: 69, question: "Contoh unit yang berfungsi sebagai unit penyangga (buffer unit) adalah unit...", type: 'mcq',
+                options: ["pemasaran", "pergudangan", "pengolahan", "keuangan"], correct: 1,
+                explanation: "Unit pergudangan berfungsi menyimpan cadangan bahan untuk meredam fluktuasi rantai pasok eksternal." },
+            { id: 70, question: "Menurut Teori Analisis Biaya Transaksi, jika salah satu pihak mengambil keuntungan dari kontrak yang sudah disepakati bersama maka hal tersebut menunjukkan perilaku....", type: 'mcq',
+                options: ["konsumtif", "ekonomis", "opportunist", "industrialis"], correct: 2,
+                explanation: "Opportunism (perilaku opportunis) didefinisikan sebagai upaya mencari keuntungan pribadi secara curang atau memanfaatkan celah." },
+            { id: 71, question: "Menurut Teori Ketergantungan Sumber organisasi yang paling efektif adalah organisasi yang", type: 'mcq',
+                options: ["sama sekali tidak tergantung pada lingkungan", "sangat tergantung pada lingkungan", "mampu meminimalkan ketergantungan terhadap lingkungan", "tidak memiliki lingkungan"], correct: 2,
+                explanation: "Resource Dependence Theory menyatakan efektivitas tecermin dari kemampuan mengontrol dan meminimalkan ketergantungan atas sumber daya kritis." },
+            { id: 72, question: "Dasar pemikiran dalam teori biaya transaksi adalah....", type: 'mcq',
+                options: ["biaya dikeluarkan dalam transaksi", "transaksi yang dilakukan", "waktu yang diperlukan untuk bertransaksi", "pendapatan yang hilang"], correct: 0,
+                explanation: "Transaction Cost Theory berfokus pada biaya-biaya negosiasi, pengawasan, dan perlindungan transaksi bisnis." },
+            { id: 73, question: "Jika pemerintah Daerah Kabupaten Madiun sedang berupaya membangun Unit Riset dan Pengembangan sebagai upaya agar Pemerintah Daerah Kabupaten Madiun dapat mengikuti perkembangan ilmu dan teknologi layanan publik, maka Pemerintah Daerah Kabupaten Madiun tersebut sedang melakukan strategi....", type: 'mcq',
+                options: ["smoothing", "buffering", "merger", "akuisisi"], correct: 1,
+                explanation: "Membentuk R&D untuk mengantisipasi ketidakpastian perkembangan teknologi adalah bentuk strategi penyangga (buffering)." },
+            { id: 74, question: "Jika PLN menetapkan bahwa tarif penggunaan konsumsi listrik untuk industri rumahan (home industri) yang dilakukan pada jam sibuk antara jam 06.00 sampai dengan 18.00 akan dikenakan tambahan tarif pemakaian di atas 100%. Lalu tarif itu menurun pada jam 18.00 sampai dengan jam 23.00. Tarif yang paling murah adalah pada jam 23.00 sampai dengan jam 06.00. Tujuannya adalah agar pada jam-jam tidak sibuk tetap banyak orang yang menggunakan listrik untuk kegiatan usahanya. Pada dasarnya PLN sedang melakukan strategi....", type: 'mcq',
+                options: ["buffering", "smoothing", "diferensiasi", "keunggulan biaya"], correct: 1,
+                explanation: "Strategi perataan (smoothing/leveling) meratakan fluktuasi permintaan agar tidak menumpuk di waktu beban puncak." },
+            { id: 75, question: "Salah satu prinsip good governance seperti dikemukakan oleh Osborne dan Gaebler adalah menekankan perubahan koordinasi melalui hierarki menjadi koordinasi melalui....", type: 'mcq',
+                options: ["pengobatan", "tim kerja", "pengarah aturan", "pengarah birokrasi"], correct: 1,
+                explanation: "Reinventing Government mendorong desentralisasi hierarki rigid menuju koordinasi berbasis tim kerja partisipatif." },
+            { id: 76, question: "Yang dimaksud sebagai perangkat lunak yang digunakan Kementrian Dalam Negeri dalam pelaksanaan e-KTP nasional adalah....", type: 'mcq',
+                options: ["fisik KTP", "sistem aplikasi e-KTP", "pemindai jari", "kamera digital"], correct: 1,
+                explanation: "Perangkat lunak (software) merujuk pada sistem aplikasi pengolah data dan basis data e-KTP." },
+            { id: 77, question: "Teknologi untuk mengubah input menjadi output dalam organisasi terdiri dari....\n1. proses yang diperlukan\n2. sistem informasi\n3. sumber daya keuangan", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 0,
+                explanation: "Elemen teknologi konversi mencakup urutan proses kerja dan dukungan sistem informasi." },
+            { id: 78, question: "Berikut ini, dalam aspek teknologi, yang termasuk golongan perangkat lunak (software) adalah....\n1. pengetahuan\n2. keahlian\n3. metode kerja", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Dalam definisi luas teknologi organisasi, 'software' mencakup aset non-fisik: knowledge, keahlian, dan metode operasional." },
+            { id: 79, question: "Fungsi teknologi dalam proses pengubahan input menjadi output dalam organisasi adalah sebagai....", type: 'mcq',
+                options: ["peralatan", "modal", "bahan baku", "pengambil keputusan pada tingkat operasional"], correct: 0,
+                explanation: "Teknologi berperan sebagai peralatan dan sarana perantara yang mengkonversi input menjadi output." },
+            { id: 80, question: "Menurut Jones, organisasi yang berusaha mengubah bahan mentah menjadi barang atau jasa yang lebih bernilai dengan menggunakan teknologi yang merupakan kombinasi berbagai....\n1. keterampilan\n2. komputer\n3. pengetahuan", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Teknologi produksi menurut Jones memadukan keahlian SDM, perangkat komputer/mesin, dan sistem pengetahuan." },
+            { id: 81, question: "Kelebihan penggunaan database komputer dalam pekerjaan layanan publik, antara lain mengefisiensikan....", type: 'mcq',
+                options: ["budaya organisasi", "kepemimpinan", "lingkungan organisasi", "strategi pelayanan"], correct: 3,
+                explanation: "Integrasi database mempercepat pencarian data dan mengefisiensikan eksekusi strategi pelayanan publik." },
+            { id: 82, question: "Fokus penelitian teknologi yang dilakukan oleh Perrow adalah....", type: 'mcq',
+                options: ["teknologi produksi", "teknologi pengetahuan", "teknologi industri", "saling ketergantungan teknologi"], correct: 1,
+                explanation: "Charles Perrow memfokuskan kajian teknologinya pada aspek pengetahuan (knowledge-based technology)." },
+            { id: 83, question: "Material yang digunakan untuk pemrosesan KTP di Kelurahan Sukamaju Baru, Depok, Jawa Barat, merupakan salah satu bentuk....", type: 'mcq',
+                options: ["perangkat keras teknologi", "budaya organisasi", "struktur organisasi", "strategi organisasi"], correct: 0,
+                explanation: "Bahan fisik dan mesin pencetak fisik dikategorikan sebagai perangkat keras (hardware) teknologi." },
+            { id: 84, question: "Menurut Perrow, dalam kajian teknologi dan struktur organisasi, yang dimaksud dengan task analyzability adalah....", type: 'mcq',
+                options: ["kemampuan memecah proses pekerjaan oleh para organisator", "tingkat kompleksitas tugas yang akan dilaksanakan", "tingkat kompleksitas teknologi yang diperlukan untuk melaksanakan pekerjaan", "tingkat kesulitan dalam menentukan metode kerja yang diperlukan untuk mengerjakan suatu pekerjaan"], correct: 3,
+                explanation: "Task analyzability mengukur sejauh mana masalah pekerjaan dapat dianalisis dan diselesaikan dengan prosedur standar." },
+            { id: 85, question: "Menurut Naisbitt pada masa yang akan datang diprediksikan muncul paduan satu perkakas teknologi yang saat ini masih terpisah satu sama lain, paduan teknologi tersebut terdiri dari....\n1. komputer\n2. televisi\n3. telepon", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "John Naisbitt memprediksikan konvergensi teknologi telekomunikasi, penyiaran (TV), dan pengolah data (komputer)." },
+            { id: 86, question: "Dalam konteks peranan teknologi dalam organisasi, jika sebuah bank dapat melakukan transfer antarbank melalui telepon genggam yang dilakukan dalam waktu yang sangat cepat dan dalam jumlah besar sekaligus maka hal tersebut menggambarkan adanya peran....", type: 'mcq',
+                options: ["teknologi informasi dan komunikasi yang mutakhir", "sumber daya material yang berlimpah", "pusat pendidikan dan latihan pegawai layanan yang efektif", "manajer puncak yang mendominasi kerja manajemen menengah"], correct: 0,
+                explanation: "Layanan mobile banking merefleksikan peran transformatif teknologi informasi dan komunikasi (TIK)." },
+            { id: 87, question: "Salah satu contoh peranan teknologi komputer dalam organisasi pemerintah daerah adalah penggunaan data tersentral (database) pengembangan potensi wilayah daerah otonom dimana data tersentral (database) tersebut akan memudahkan....", type: 'mcq',
+                options: ["akses dan penyebaran (diseminasi) informasi tentang daerah meluas dan menarik investor", "pengambilan keputusan dapat terdesentralisasi", "DPRD memiliki melek media (media literacy) yang tinggi", "daerah berhubungan bisnis dengan investor asing tanpa perlu melapor kepada pemerintah pusat"], correct: 0,
+                explanation: "Database potensial daerah yang terakses mudah mempercepat promosi investasi dan efisiensi publik." },
+            { id: 88, question: "Dampak penggunaan teknologi informasi yang canggih terhadap struktur organisasi adalah....", type: 'mcq',
+                options: ["semakin pendeknya rentang kendali", "semakin sulitnya melakukan kontrol terhadap bawahan", "semakin pendek hierarki wewenang", "semakin luas jaringan teknologi organisasi"], correct: 2,
+                explanation: "Penerapan TIK memangkas tingkatan manajemen menengah (delayering/flattening structure), memperpendek hierarki." },
+            { id: 89, question: "Salah satu dampak pemakaian teknologi massal dalam organisasi dapat menyebabkan terjadinya perubahan dalam desain pekerjaan berupa terjadinya job simplification, yang berarti terjadi....", type: 'mcq',
+                options: ["standarisasi dan peningkatan rutinitas yang tinggi akibat penggunaan teknologi massal", "inovasi pekerjaan yag didorong teknologi massal", "penciptaan pekerjaan-pekerjaan yang menuntut keterampilan tinggi akibat digunakannya teknologi massal", "penyederhanaan pekerjaan sehingga kualitas barang dan jasa akan meningkat"], correct: 0,
+                explanation: "Job simplification menyederhanakan tugas menjadi pengulangan terstandarisasi yang sangat rutin." },
+            { id: 90, question: "Pengayaan pekerjaan (job enrichment) merangsang orang untuk....\n1. mengejar gaji yang lebih tinggi\n2. memiliki rasa tanggung jawab\n3. mengembangkan dan empowerment", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 1,
+                explanation: "Job enrichment menambah otonomi dan tanggung jawab, memberikan motivasi internal dan pemberdayaan pegawai." },
+            { id: 91, question: "Hubungan antara strategi dan tujuan adalah....", type: 'mcq',
+                options: ["strategi dapat disusun tanpa harus melihat tujuannya", "strategi merupakan cara untuk merumuskan tujuan", "tujuan merujuk pada hasil akhir, sedangkan strategi merujuk pada cara mencapai hasil akhir", "tujuan dapat dicapai tanpa harus menyusun strategi yang spesifik untuk mencapai tujuan tersebut"], correct: 2,
+                explanation: "Tujuan (goals/objectives) menetapkan sasaran akhir, sedangkan strategi (strategy) menetapkan cetak biru cara mencapainya." },
+            { id: 92, question: "Komponen strategi menurut Jones terdiri dari....\n1. core competence\n2. keunggulan bersaing\n3. keunggulan kompetitif", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Komponen strategi Jones mencakup pengembangan kompetensi inti (core competence) dan penciptaan keunggulan kompetitif." },
+            { id: 93, question: "Fungsi manajemen dalam menilai lingkungan manajemen (observasi, pemindaian, dan analisis lingkungan) untuk menetapkan ujian di masa depan dan menggambarkan kegiatan yang diperlukan untuk mencapai tujuan tersebut merupakan fungsi....", type: 'mcq',
+                options: ["perencanaan", "pengorganisasian", "pengarahan", "pengendalian"], correct: 0,
+                explanation: "Fungsi perencanaan (planning) mencakup pemindaian lingkungan, penetapan tujuan, dan garis strategi tindakan." },
+            { id: 94, question: "Menurut Miles dan Snow, strategi yang berusaha menghindari pada pertumbuhan yang cepat, tidak berusaha memanfaatkan kesempatan yang ada, cenderung untuk bertahan pada lingkup usaha yang telah diraih dan berusaha dalam pangsa pasar yang terbatas adalah strategi....", type: 'mcq',
+                options: ["analyzers", "defenders", "prospector", "reactors"], correct: 1,
+                explanation: "Strategi defender berfokus menjaga stabilitas pangsa pasar yang ada tanpa berburu pertumbuhan agresif." },
+            { id: 95, question: "Strategi pada tingkat bisnis adalah....", type: 'mcq',
+                options: ["mengembangkan kompetensi inti (core competence)", "mengombinasikan kompetensi inti (core competence)", "menciptakan kompetensi (core competence)", "memberikan layanan yang efisien"], correct: 3,
+                explanation: "Business-level strategy menitikberatkan pada keunggulan eksekusi operasional dan efisiensi layanan." },
+            { id: 96, question: "Menurut Miles dan Snow, strategi untuk mempertahankan stabilitas dan melakukan inovasi adalah strategi....", type: 'mcq',
+                options: ["analyzers", "defenders", "prospector", "reactor"], correct: 0,
+                explanation: "Strategy analyzer mengombinasikan efisiensi stabilitas (seperti defender) sekaligus adaptasi inovatif (seperti prospector)." },
+            { id: 97, question: "Untuk organisasi pemerintahan, pihak yang menduduki corporate level adalah....", type: 'mcq',
+                options: ["pemerintah pusat", "departemen", "direktorat jenderal", "bagian-bagian unit kerja"], correct: 0,
+                explanation: "Dalam konteks publik, Pemerintah Pusat menempati tingkatan strategi korporat (corporate level)." },
+            { id: 98, question: "Kondisi struktur organisasi yang sesuai untuk melaksanakan strategi diferensiasi, inovatif serta fleksibilitas tinggi adalah kondisi struktur organisasi yang memiliki....\n1. kompleksitas rendah\n2. formalisasi tinggi\n3. sentralisasi rendah", type: 'mcq',
+                options: ["1 saja", "2 saja", "3 saja", "1 dan 3"], correct: 2,
+                explanation: "Strategi inovatif/diferensiasi membutuhkan desentralisasi (sentralisasi rendah) untuk merangsang fleksibilitas." },
+            { id: 99, question: "Chandler menyimpulkan bahwa perubahan struktur dilakukan karena adanya perubahan....", type: 'mcq',
+                options: ["modal", "sumber daya material", "strategi", "budaya bangsa"], correct: 2,
+                explanation: "Prinsip klasik Alfred Chandler: 'Structure follows strategy' (Struktur mengikuti strategi)." },
+            { id: 100, question: "Aliran strategi yang menganggap perumusan strategi sebagai proses yang visioner sehingga strategi dianggap sebagai suatu proses mental dari seorang manajer tentang masa depan organisasi adalah aliran....", type: 'mcq',
+                options: ["perencanaan", "enterpreneurial", "desain", "inkremental"], correct: 1,
+                explanation: "Aliran kewirausahaan (entrepreneurial school) melihat pembentukan strategi sebagai proses visioner intuitif dari pemimpin." },
+            { id: 101, question: "Evaluasi terhadap strategi dapat dilakukan dengan mengukur konsisten. Konsisten disini diartikan bahwa strategi....", type: 'mcq',
+                options: ["tidak bertentangan dengan tujuan dan kebijakan organisasi", "mencerminkan tanggapan yang adaptif terhadap lingkungan dan kepada perubahan-perubahan kritis yang terjadi di dalam organisasi", "memacu kreativitas dan/atau memelihara keunggulan kompetitif", "tidak melemahkan sumber daya yang ada"], correct: 0,
+                explanation: "Konsistensi strategi menuntut harmonisasi agar tidak terjadi kontradiksi dengan nilai, tujuan, dan kebijakan." },
+            { id: 102, question: "Menurut perspektif strategi dari aliran desain, penelitian internal dilakukan untuk mengetahui....\n1. strength (kekuatan)\n2. opportunity (kesempatan)\n3. weakness (kelemahan)", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 2,
+                explanation: "Analisis internal pada matriks SWOT mengevaluasi Kekuatan (Strengths) dan Kelemahan (Weaknesses)." },
+            { id: 103, question: "Adanya hambatan dalam pelaksanaan strategi yang berupa tidak dapat dijabarkannya visi dan strategi organisasi, akan menyebabkan terjadinya fragmentasi. Fragmentasi dalam organisasi diartikan sebagai....", type: 'mcq',
+                options: ["kegagalan dalam menghubungkan program-program kegiatan dan alokasi sumber daya dengan prioritas-prioritas strategis yang berjangka panjang", "kurangnya informasi tentang prioritas-prioritas strategi yang harus dilaksanakan oleh seluruh bagian organisasi", "terpecahnya bagian-bagian organisasi dalam menerjemahkan visi dan misi organisasi sehingga gagal menyepakati kesamaan visi dan misi organisasi", "tidak diterjemahkannya rencana jangka panjang dari strategi bisnis unit ke dalam sasaran masing-masing departemen, tim, dan individu"], correct: 0,
+                explanation: "Fragmentasi terjadi saat alokasi anggaran operasional terputus dari prioritas jangka panjang visi organisasi." },
+            { id: 104, question: "Berikut ini, hal-hal potensial yang menghambat pelaksanaan strategi, antara lain....\n1. visi dan strategi tidak dapat dijabarkan\n2. strategi-strategi tidak berhubungan dengan alokasi sumber daya jangka pendek dan jangka panjang\n3. umpan balik yang diterima terlalu taktis dan tidak strategis", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Hambatan eksekusi strategi mencakup kegagalan penterjemahan visi, ketidakselarasan alokasi dana, dan umpan balik yang dangkal." },
+            { id: 105, question: "Adanya hambatan dalam pelaksanaan strategi yang berupa ketiadaan umpan balik tentang implementasi strategi dan apakah strategi tersebut dapat berjalan di lapangan dapat mengakibatkan....", type: 'mcq',
+                options: ["kegagalan penerapan penghargaan dan hukuman (reward and punishment) pada kinerja pekerjaan non rutin", "organisasi tidak dapat mengukur kinerja strategi yang telah ditetapkannya", "kepemimpinan tidak berjalan lancar", "terlalu banyaknya koordinasi yang tidak perlu dengan tim-tim kerja yang lain"], correct: 1,
+                explanation: "Ketiadaan umpan balik strategis membutakan organisasi dari evaluasi tingkat ketercapaian strategi." },
+            { id: 106, question: "Menurut Kaplan dan Norton, terjadinya hambatan pelaksanaan strategi disebabkan dari pelaksanaan strategi organisasi yang masih menerapkan manajemen tradisional sehingga mengabaikan aspek....\n1. keuangan\n2. visi dan strategi\n3. pembelajaran (learning)", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 1,
+                explanation: "Manajemen tradisional terlalu terpaku pada angka keuangan pendek dan mengabaikan visi, strategi, serta aspek pembelajaran (learning)." },
+            { id: 107, question: "Dalam penerapan balanced scorecard, dasar pemberdayaan (empowerment) pegawai suatu organisasi adalah....\n1. pemimpin yang bergaya laissez faire (bebas) yang menyerahkan segala sesuatunya kepada anak buah\n2. pendidikan yang memadai\n3. komunikasi yang terbuka", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 1,
+                explanation: "Pemberdayaan efektif membutuhkan fondasi kapasitas kapabilitas (pendidikan) dan transparansi informasi (komunikasi terbuka)." },
+            { id: 108, question: "Implementasi visi dan strategi dengan menggunakan balanced scorecard akan melibatkan suatu proses yang saling berkait dan berkeseimbangan berarti menunjukkan adanya....", type: 'mcq',
+                options: ["proses pembelajaran yang berkeseimbangan", "insentif yang besar dalam bekerja", "unsur pertumbuhan tidak masuk dalam anggaran rutin tetapi masuk sebagai insentif", "peran konsultan dalam operasional organisasi yang bersangkutan"], correct: 0,
+                explanation: "Balanced Scorecard mengintegrasikan 4 perspektif dalam loop pembelajaran strategis yang seimbang." },
+            { id: 109, question: "Permainan politik terjadi karena umumnya manusia memiliki keterbatasan untuk menjadi....", type: 'mcq',
+                options: ["emosional", "politikus", "sosial", "rasional"], correct: 3,
+                explanation: "Rasionalitas terbatas (bounded rationality) mendorong individu menggunakan siasat politik demi amannya kepentingan pribadi." },
+            { id: 110, question: "Konsep di bawah ini yang sangat terkait dengan konsep hak untuk memanipulasi orang lain, yaitu....", type: 'mcq',
+                options: ["motivasi", "kewenangan", "insentif", "desentralisasi"], correct: 1,
+                explanation: "Kewenangan (authority) memberikan legitimasi hak formal untuk mengarahkan atau mempengaruhi perilaku orang lain." },
+            { id: 111, question: "Isu-isu organisasi yang kemudian berkembang menjadi politis umumnya berkaitan dengan isu....", type: 'mcq',
+                options: ["pengangkatan karyawan tetap dari tenaga honorer harian", "merger organisasi dengan organisasi pesaing", "pembelian alat kantor", "pemecatan karyawan"], correct: 1,
+                explanation: "Keputusan strategis berdampak besar seperti merger memicu redistribusi kekuasaan dan intrik politik tingkat tinggi." },
+            { id: 112, question: "Jika para pegawai negeri RI terkenal memiliki keteladanan dalam gotong royong, berdedikasi tinggi, kerja keras, dan kejujuran dalam melaksanakan tugasnya, maka dalam konteks ini, mereka memiliki kekuasaan yang berasal dari....", type: 'mcq',
+                options: ["coercive power", "reward power", "legitimate power", "referent power"], correct: 3,
+                explanation: "Referent power timbul dari kekaguman, Karisma, keteladanan moral, dan identifikasi positif pengikut." },
+            { id: 113, question: "Jika Menteri Pemuda dan Olah Raga (Menpora) RI dihormati oleh masyarakat Indonesia karena dengan kekuasaannya Menpora mampu memberikan bonus dan tunjangan pensiun bagi olahragawan dan mantan olahragawan Indonesia, dalam konteks ini Menpora Rl tersebut memiliki kekuasaan yang berasal dari....", type: 'mcq',
+                options: ["coercive power", "reward power", "legitimate power", "referent power"], correct: 1,
+                explanation: "Reward power bersumber dari kemampuan mengontrol dan memberikan imbalan/penghargaan bernilai." },
+            { id: 114, question: "Jika seseorang terpilih menjadi manajer pemasaran karena memiliki kecerdasan dalam pemasaran dan layanan kepada pelanggan, maka orang tersebut memiliki kekuasaan yang berasal dari", type: 'mcq',
+                options: ["coercive power", "reward power", "legitimate power", "referent power"], correct: 2,
+                explanation: "Jabatan formal manajer yang diberikan berdasarkan keahlian memberikan legitimasi hak mengontrol (legitimate power)." },
+            { id: 115, question: "Pandangan tradisional memandang konflik sebagai....", type: 'mcq',
+                options: ["sesuatu yang terjadi dan perlu untuk diarahkan", "sesuatu yang harus dihindari dan segera diredam", "sesuatu yang menguntungkan bagi organisasi", "sesuatu yang diarahkan agar menjadi energi bagi organisasi"], correct: 1,
+                explanation: "Pandangan tradisional menilai konflik bersifat destruktif sehingga harus dihindari dan ditekan." },
+            { id: 116, question: "Ketika konflik dalam organisasi disamakan dengan proses pembelajaran inovatif antar individu dalam organisasi, maka pandangan tentang konflik tersebut merupakan pandangan....", type: 'mcq',
+                options: ["komunis", "tradisional", "rasional", "interaksionis"], correct: 3,
+                explanation: "Pandangan interaksionis menganggap konflik tingkat minimal diperlukan untuk merangsang otokritik, inovasi, dan dinamisme." },
+            { id: 117, question: "Ketika konflik dalam organisasi disamakan dengan kehancuran bagi organisasi, maka pandangan tentang konflik tersebut merupakan pandangan....", type: 'mcq',
+                options: ["postmodern", "tradisional", "rasional", "interaksionis"], correct: 1,
+                explanation: "Pandangan tradisional menyamakan konflik dengan disfungsi dan kerusakan organisasi." },
+            { id: 118, question: "Karakteristik budaya organisasi, antara lain....\n1. adanya keteraturan perilaku yang dapat diamati\n2. norma-norma, nilai-nilai dominan\n3. iklim organisasi", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Budaya organisasi mencakup kebiasaan perilaku teramati, norma/nilai terikat, hingga iklim kerja." },
+            { id: 119, question: "Sebuah sistem makna yang diyakini bersama oleh anggota organisasi yang membedakan satu organisasi dengan organisasi yang lainnya adalah....", type: 'mcq',
+                options: ["budaya organisasi", "etika organisasi", "manajemen", "politik organisasi"], correct: 0,
+                explanation: "Budaya organisasi didefinisikan sebagai sistem nilai dan makna bersama (shared meaning) pembeda organisasi." },
+            { id: 120, question: "Dari karakteristik budaya organisasi yang dikemukakan Luthans, karakteristik budaya organisasi yang nampak di permukaan, antara lain....", type: 'mcq',
+                options: ["adanya keteraturan perilaku yang dapat diamati, norma, nilai-nilai dominan", "norma, nilai-nilai dominan, filosofi organisasi", "adanya keteraturan perilaku yang dapat diamati, aturan-aturan, iklim organisasi", "norma, iklim organisasi, filosofi organisasi"], correct: 2,
+                explanation: "Artefak kasat mata mencakup perilaku teramati, prosedur/aturan tertulis, dan suasana iklim organisasi." },
+            { id: 121, question: "Dalam penciptaan pengetahuan, sumber pengetahuan adalah kejadian atau fakta atau pengalaman yang kemudian diobservasi dengan melakukan....\n1. pengamatan\n2. kontemplasi\n3. aplikasi data ke dalam pengambilan keputusan", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Penciptaan pengetahuan berproses dari observasi empiris, perenungan (kontemplasi), hingga eksperimentasi praktis." },
+            { id: 122, question: "Menurut Lewin, proses belajar yang memapankan sikap dan perilaku baru merupakan proses....", type: 'mcq',
+                options: ["refreezing", "unfreezing", "movement", "action"], correct: 0,
+                explanation: "Tahap ketiga model perubahan Kurt Lewin adalah refreezing (pembekuan kembali untuk memantapkan norma baru)." },
+            { id: 123, question: "Dalam disiplin organisasi yang belajar (learning organization), ada kriteria orang yang tingkat kecakapannya tinggi yakni orang yang memandang hidup sebagai sebuah pekerjaan merupakan kreatif bukan reaktif, kriteria tersebut menunjukkan pemikiran dari disiplin", type: 'mcq',
+                options: ["team learning", "mental model", "system thinking", "personal mastery"], correct: 3,
+                explanation: "Personal mastery (Penguasaan Pribadi) menurut Peter Senge menekankan keahlian individu memandang hidup secara proaktif-kreatif." },
+            { id: 124, question: "Salah satu jenis proses pembelajaran dalam organisasi yang belajar (learning organization) adalah orang atau organisasi menyesuaikan perilakunya agama sesuai dengan situasi yang diharapkan. Jenis pembelajaran tersebut adalah....", type: 'mcq',
+                options: ["single loop learning", "double loop learning", "triple loop learning", "multi loop learning"], correct: 0,
+                explanation: "Single-loop learning mengubah tindakan agar sesuai aturan tanpa mempertanyakan norma/asumsi mendasar." },
+            { id: 125, question: "Dalam mencapai personal mastery, pengembangan dan klasifikasi personal karyawan-karyawan Universitas Terbuka selaku individu dilakukan sepanjang hayat. Hal tersebut berkaitan dengan kepentingan....\n1. keamanan kondisi keuangan individu\n2. citra diri masing-masing individu\n3. hubungan-hubungan baik pribadi maupun pekerjaan", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 1,
+                explanation: "Pengembangan diri seumur hidup memupuk reputasi citra diri serta kualitas hubungan sosial-profesional." },
+            { id: 126, question: "Menurut Lewis, proses belajar mencakup usaha-usaha, antara lain....\n1. proses mempertanyakan asumsi, kepercayaan, pengetahuan atau sikap-sikap yang saat ini dianut (unfreezing)\n2. menyamakan derajat pengetahuan pimpinan dengan bawahan (equalizing)\n3. memapankan sikap dan perilaku baru (refreezing)", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 2,
+                explanation: "Proses transformasi mencakup tahapan pencairan norma lama (unfreezing) dan pelembagaan nilai baru (refreezing)." },
+            { id: 127, question: "Pada era masa awal pengetahuan, tipe organisasinya adalah...", type: 'mcq',
+                options: ["industrial", "proprietorship", "hirarki tinggi", "jaringan antar manusia"], correct: 1,
+                explanation: "Era awal perkembangan ditandai organisasi kepemilikan tunggal (proprietorship)." },
+            { id: 128, question: "Dalam dunia global, birokrasi yang berkualitas adalah birokrasi yang mampu....", type: 'mcq',
+                options: ["menguatkan politik negara dan nasionalismenya", "meningkatkan kuantitas sarana dan prasarana militernya", "mendukung rezim pemerintah yang sedang berkuasa", "mengelola hubungan orang-orang baik nasional maupun internasional dengan cara-cara yang paling produktif dan efisien"], correct: 3,
+                explanation: "Birokrasi modern yang unggul diukur dari efisiensi pengelolaan jejaring hubungan domestik dan global." },
+            { id: 129, question: "Bagi organisasi yang memiliki tujuan khusus untuk kelompok masyarakat tertentu maka budaya organisasi yang cocok untuk dikembangkan adalah....", type: 'mcq',
+                options: ["budaya birokrasi", "budaya clan", "budaya misi", "budaya wirausaha (entrepreneurial culture)"], correct: 2,
+                explanation: "Mission culture (budaya misi) sangat cocok untuk organisasi yang memiliki fokus sasaran dan tujuan spesifik." },
+            { id: 130, question: "Tujuan diadakan seleksi masuk dalam rangka sosialisasi adalah untuk....", type: 'mcq',
+                options: ["memperoleh pegawai yang memiliki nilai, norma, dan sikap yang tidak berlawanan dengan nilai-nilai organisasi", "menguji nilai, sikap, dan perilakunya jika dihadapkan pada pekerjaan dan rekan kerja yang lebih senior", "pegawai baru segera menguasai pekerjaan yang akan diembannya", "mengukur kemampuan pegawai dan menentukan jalur karir ke depan"], correct: 0,
+                explanation: "Seleksi sosialisasi menyaring calon pegawai agar terjadi keselarasan nilai (person-organization fit)." },
+            { id: 131, question: "Di era global, keunggulan suatu bangsa ditentukan oleh penguasaan terhadap pengetahuan, mengingat penguasaan pengetahuan akan menentukan tingkat...", type: 'mcq',
+                options: ["keuntungan perdagangan", "keinovatifan suatu bangsa", "migrasi suatu bangsa", "resistansi bangsa terhadap kemajuan"], correct: 1,
+                explanation: "Ekonomi berbasis pengetahuan (knowledge economy) menentukan daya saing dan tingkat inovasi nasional." },
+            { id: 132, question: "Dalam lingkungan organisasi yang stabil, organisasi dituntut untuk menciptakan budaya organisasi yang stabil. Yang dimaksud budaya organisasi yang stabil adalah....", type: 'mcq',
+                options: ["budaya organisasi yang inovatif", "budaya organisasi yang adaptif", "budaya organisasi yang mampu bekerja secara efektif dan efisien", "budaya organisasi yang mengikuti perkembangan revolusi teknologi informasi"], correct: 2,
+                explanation: "Di lingkungan stabil, budaya berfokus pada optimasi konsistensi, efisiensi, dan keandalan internal." },
+            { id: 133, question: "Budaya organisasi dibentuk oleh karakteristik personal dan profesional sumber daya manusia, etika organisasi, fasilitas dan hak-hak istimewa pegawai dan struktur organisasi. Keempat faktor tersebut secara bersama-sama maupun sendiri-sendiri membentuk....\n1. budaya dominan organisasi\n2. sub budaya organisasi\n3. nilai-nilai organisasi", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 3,
+                explanation: "Elemen SDM, etika, fasilitas, dan struktur secara kolektif membentuk budaya utama, sub-budaya, dan sistem nilai." },
+            { id: 134, question: "Esensi budaya yang merupakan nilai-nilai inti organisasi yang mewarnai perilaku individu, antara lain....\n1. harta pribadi\n2. orientasi tim\n3. inovasi", type: 'mcq',
+                options: ["1 dan 2", "2 dan 3", "1 dan 3", "1, 2, dan 3"], correct: 1,
+                explanation: "Nilai-nilai inti organisasi fokus pada penciptaan kolaborasi tim (team orientation) serta keberanian berinovasi." },
+            { id: 135, question: "Salah satu fungsi budaya organisasi adalah untuk membentuk \"sense\" pengendalian yang akan memandu dan membentuk sikap dan perilaku para pegawai. Hal ini menjelaskan bahwa....", type: 'mcq',
+                options: ["nilai-nilai individu atau kepentingan individu akan \"disisihkan\" sementara dan digantikan dengan nilai-nilai organisasi", "adanya keunikan nilai-nilai inti tiap-tiap organisasi sehingga terdapat perbedaan budaya dan perilaku antara organisasi yang satu dengan yang lainnya", "budaya organisasi berperan dalam membentuk, memelihara, dan mengelola kestabilan nilai-nilai sosial", "organisasi yang memiliki budaya organisasi kuat umumnya tidak memerlukan terlalu banyak aturan formal"], correct: 0,
+                explanation: "Fungsi kontrol budaya menyelaraskan dorongan pribadi agar tunduk pada tuntutan nilai dan norma kolektif organisasi." }
+        ];
+
+        // ============================================================
+        //  2. KONFIGURASI & STATE
+        // ============================================================
+        const TOTAL = MASTER_QUESTIONS.length;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let answers = {};
+        let results = {};
+        let mode = 'all';
+        let selectedCount = 10;
+        let rangeStart = 1;
+        let rangeEnd = TOTAL;
+        let pickedSet = new Set();
+        let darkMode = localStorage.getItem('darkMode_teori_organisasi') === 'true';
+        let examMode = false;
+
+        // ============================================================
+        //  3. DOM ELEMENTS
+        // ============================================================
+        const $ = id => document.getElementById(id);
+        const setupPanel = $('setupPanel');
+        const questionPanel = $('questionPanel');
+        const resultPanel = $('resultPanel');
+        const reviewPanel = $('reviewPanel');
+        const totalSoalDisplay = $('totalSoalDisplay');
+        const progressText = $('progressText');
+        const correctCount = $('correctCount');
+        const wrongCount = $('wrongCount');
+        const scorePercent = $('scorePercent');
+        const progressFill = $('progressFill');
+        const qNumDisplay = $('qNumDisplay');
+        const qIndexDisplay = $('qIndexDisplay');
+        const questionText = $('questionText');
+        const optionsContainer = $('optionsContainer');
+        const feedback = $('feedback');
+        const feedbackAnswer = $('feedbackAnswer');
+        const feedbackExplanation = $('feedbackExplanation');
+        const nextQuestionBtn = $('nextQuestionBtn');
+        const prevBtn = $('prevBtn');
+        const nextBtn = $('nextBtn');
+        const questionNav = $('questionNav');
+        const startBtn = $('startBtn');
+        const resetBtn = $('resetBtn');
+        const themeToggle = $('themeToggle');
+        const modeOptions = $('modeOptions');
+        const reviewList = $('reviewList');
+        const closeReviewBtn = $('closeReviewBtn');
+        const reviewToggleBtn = $('reviewToggleBtn');
+        const finalScore = $('finalScore');
+        const finalCorrect = $('finalCorrect');
+        const finalWrong = $('finalWrong');
+        const retryWrongBtn = $('retryWrongBtn');
+        const resultResetBtn = $('resultResetBtn');
+        const resultReviewBtn = $('resultReviewBtn');
+        const restartFromQuestionBtn = $('restartFromQuestionBtn');
+
+        // ============================================================
+        //  4. UTILITIES
+        // ============================================================
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getLetter(i) { return String.fromCharCode(65 + i); }
+
+        // ============================================================
+        //  5. THEME TOGGLE
+        // ============================================================
+        function applyTheme() {
+            document.documentElement.classList.toggle('dark', darkMode);
+            themeToggle.textContent = darkMode ? '☀️' : '🌙';
+            localStorage.setItem('darkMode_teori_organisasi', darkMode);
+        }
+        themeToggle.addEventListener('click', () => { darkMode = !darkMode; applyTheme(); });
+        applyTheme();
+
+        // ============================================================
+        //  6. SETUP UI
+        // ============================================================
+        function renderSetupOptions() {
+            const html = [];
+            if (mode === 'all') {
+                html.push(`<p style="color:var(--text-secondary);">✅ Akan menampilkan seluruh <strong>${TOTAL}</strong> soal Teori Organisasi.</p>`);
+            }
+            if (mode === 'count') {
+                html.push(`
+                    <label>Jumlah soal:
+                        <select id="countSelect" style="padding:6px 12px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                            ${[5,10,20,30,50,100,135].map(n => `<option value="${n}" ${n===selectedCount?'selected':''}>${n}</option>`).join('')}
+                        </select>
+                    </label>
+                `);
+            }
+            if (mode === 'range') {
+                html.push(`
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                        <label>Dari:
+                            <input type="number" id="rangeStart" value="${rangeStart}" min="1" max="${TOTAL}" style="width:70px; padding:6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                        </label>
+                        <label>Sampai:
+                            <input type="number" id="rangeEnd" value="${rangeEnd}" min="1" max="${TOTAL}" style="width:70px; padding:6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                        </label>
+                        <span style="font-size:0.85rem;color:var(--text-secondary);">(1-${TOTAL})</span>
+                    </div>
+                `);
+            }
+            if (mode === 'pick') {
+                html.push(`
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow-y:auto;padding:8px;border:1px solid var(--border);border-radius:8px;">
+                        ${Array.from({length:TOTAL}, (_,i) => {
+                            const num = i+1;
+                            const checked = pickedSet.has(num) ? 'checked' : '';
+                            return `<label style="display:flex;align-items:center;gap:4px;font-size:0.8rem;cursor:pointer;padding:2px 6px;border-radius:4px;background:var(--gray-light);">
+                                <input type="checkbox" value="${num}" ${checked} class="pick-checkbox">
+                                ${num}
+                            </label>`;
+                        }).join('')}
+                    </div>
+                    <div style="margin-top:6px;">
+                        <button class="btn btn-sm btn-outline" id="selectAllPick">Pilih Semua</button>
+                        <button class="btn btn-sm btn-outline" id="deselectAllPick">Hapus Semua</button>
+                    </div>
+                `);
+            }
+            if (mode === 'random') {
+                html.push(`
+                    <label>Jumlah soal acak:
+                        <input type="number" id="randomCount" value="${selectedCount}" min="1" max="${TOTAL}" style="width:80px; padding:6px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
+                    </label>
+                    <span style="font-size:0.85rem;color:var(--text-secondary);">(maks ${TOTAL})</span>
+                `);
+            }
+            modeOptions.innerHTML = html.join('');
+
+            if (mode === 'count') {
+                const sel = document.getElementById('countSelect');
+                if (sel) sel.addEventListener('change', e => { selectedCount = parseInt(e.target.value) || 10; });
+            }
+            if (mode === 'range') {
+                const s = document.getElementById('rangeStart');
+                const e = document.getElementById('rangeEnd');
+                if (s) s.addEventListener('change', () => { rangeStart = Math.min(parseInt(s.value) || 1, TOTAL); });
+                if (e) e.addEventListener('change', () => { rangeEnd = Math.min(parseInt(e.value) || TOTAL, TOTAL); });
+            }
+            if (mode === 'pick') {
+                document.querySelectorAll('.pick-checkbox').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const num = parseInt(cb.value);
+                        if (cb.checked) pickedSet.add(num);
+                        else pickedSet.delete(num);
+                    });
+                });
+                const selAll = document.getElementById('selectAllPick');
+                const deselAll = document.getElementById('deselectAllPick');
+                if (selAll) selAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = true; pickedSet.add(parseInt(cb.value)); });
+                });
+                if (deselAll) deselAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = false; pickedSet.delete(parseInt(cb.value)); });
+                });
+            }
+            if (mode === 'random') {
+                const rc = document.getElementById('randomCount');
+                if (rc) rc.addEventListener('change', () => { selectedCount = Math.min(parseInt(rc.value) || 5, TOTAL); });
+            }
+        }
+
+        document.querySelectorAll('#modeTabs .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#modeTabs .btn').forEach(b => b.classList.remove('active-mode'));
+                btn.classList.add('active-mode');
+                mode = btn.dataset.mode;
+                if (mode !== 'pick') pickedSet.clear();
+                renderSetupOptions();
+            });
+        });
+
+        // ============================================================
+        //  7. BUILD QUESTIONS WITH BALANCED OPTION SHUFFLING
+        // ============================================================
+        function buildQuestions(source) {
+            const result = [];
+            const targetPositions = [];
+            for (let i = 0; i < source.length; i++) {
+                targetPositions.push(i % 4);
+            }
+            shuffle(targetPositions);
+
+            for (let i = 0; i < source.length; i++) {
+                const q = source[i];
+                const opts = q.options.slice();
+                const correctText = opts[q.correct];
+                const wrongOpts = opts.filter(o => o !== correctText);
+                shuffle(wrongOpts);
+
+                const newOpts = [];
+                const target = targetPositions[i % targetPositions.length];
+                for (let p = 0; p < 4; p++) {
+                    if (p === target) newOpts[p] = correctText;
+                    else newOpts[p] = wrongOpts.pop();
+                }
+
+                result.push({
+                    id: q.id,
+                    question: q.question,
+                    options: newOpts,
+                    correct: target,
+                    explanation: q.explanation || 'Penjelasan tidak tersedia.'
+                });
+            }
+            return result;
+        }
+
+        // ============================================================
+        //  8. START PRACTICE
+        // ============================================================
+        function startPractice() {
+            let pool = [];
+            if (mode === 'all') {
+                pool = MASTER_QUESTIONS.slice();
+            } else if (mode === 'count') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else if (mode === 'range') {
+                const start = Math.max(1, Math.min(rangeStart, TOTAL));
+                const end = Math.min(Math.max(rangeEnd, start), TOTAL);
+                pool = MASTER_QUESTIONS.slice(start - 1, end);
+            } else if (mode === 'pick') {
+                const ids = Array.from(pickedSet).filter(n => n >= 1 && n <= TOTAL);
+                if (ids.length === 0) {
+                    alert('Silakan pilih setidaknya 1 soal.');
+                    return;
+                }
+                pool = ids.map(id => MASTER_QUESTIONS[id - 1]).filter(Boolean);
+            } else if (mode === 'random') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else {
+                pool = MASTER_QUESTIONS.slice();
+            }
+
+            if (pool.length === 0) {
+                alert('Tidak ada soal yang dipilih. Silakan periksa pengaturan.');
+                return;
+            }
+
+            currentQuestions = buildQuestions(pool);
+            shuffle(currentQuestions);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+
+            setupPanel.classList.add('hidden');
+            questionPanel.classList.remove('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+
+            renderQuestion();
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  9. RENDER QUESTION
+        // ============================================================
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            qNumDisplay.textContent = `Soal ${currentIndex + 1}`;
+            qIndexDisplay.textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+            questionText.textContent = q.question;
+
+            optionsContainer.innerHTML = '';
+            const selected = answers[currentIndex];
+            const isAnswered = selected !== undefined;
+            const isCorrect = results[currentIndex];
+
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                if (isAnswered) div.classList.add('disabled');
+                if (isAnswered && !examMode && idx === q.correct) div.classList.add('correct');
+                if (isAnswered && !examMode && selected === idx && !isCorrect) div.classList.add('wrong');
+                if (isAnswered && selected === idx) div.classList.add('selected');
+
+                const letter = document.createElement('span');
+                letter.className = 'letter';
+                letter.textContent = getLetter(idx);
+
+                const text = document.createElement('span');
+                text.className = 'text';
+                text.textContent = opt;
+
+                div.appendChild(letter);
+                div.appendChild(text);
+
+                if (!isAnswered) {
+                    div.addEventListener('click', () => handleAnswer(idx));
+                }
+                optionsContainer.appendChild(div);
+            });
+
+            feedback.classList.remove('show', 'correct', 'wrong');
+            if (isAnswered && !examMode) {
+                const isCorrectVal = results[currentIndex];
+                feedback.classList.add('show', isCorrectVal ? 'correct' : 'wrong');
+                const correctLetter = getLetter(q.correct);
+                const correctText = q.options[q.correct];
+                feedbackAnswer.textContent = isCorrectVal ?
+                    `✅ Benar! Jawaban: ${correctLetter}. ${correctText}` :
+                    `❌ Salah. Jawaban yang benar: ${correctLetter}. ${correctText}`;
+                feedbackExplanation.textContent = q.explanation || '';
+                nextQuestionBtn.disabled = false;
+            } else if (isAnswered && examMode) {
+                nextQuestionBtn.disabled = false;
+            } else {
+                nextQuestionBtn.disabled = true;
+            }
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentQuestions.length - 1;
+
+            questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  10. HANDLE ANSWER
+        // ============================================================
+        function handleAnswer(idx) {
+            if (answers[currentIndex] !== undefined) return;
+
+            const q = currentQuestions[currentIndex];
+            const isCorrect = idx === q.correct;
+            answers[currentIndex] = idx;
+            results[currentIndex] = isCorrect;
+
+            saveProgress();
+            renderQuestion();
+
+            if (examMode) {
+                feedback.classList.remove('show');
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered) {
+                    showResult();
+                }
+            }
+            updateStats();
+        }
+
+        // ============================================================
+        //  11. NAVIGATION
+        // ============================================================
+        function goToQuestion(index) {
+            if (index < 0 || index >= currentQuestions.length) return;
+            currentIndex = index;
+            renderQuestion();
+        }
+
+        prevBtn.addEventListener('click', () => goToQuestion(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToQuestion(currentIndex + 1));
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentIndex < currentQuestions.length - 1) {
+                goToQuestion(currentIndex + 1);
+            } else {
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered || examMode) {
+                    showResult();
+                } else {
+                    alert('Masih ada soal yang belum dijawab!');
+                }
+            }
+        });
+
+        // ============================================================
+        //  12. QUESTION NAV GRID
+        // ============================================================
+        function renderNav() {
+            questionNav.innerHTML = '';
+            currentQuestions.forEach((q, i) => {
+                const span = document.createElement('span');
+                span.className = 'qn';
+                span.textContent = i + 1;
+                if (i === currentIndex) span.classList.add('current');
+                else if (answers[i] !== undefined) {
+                    if (!examMode) {
+                        span.classList.add(results[i] ? 'answered-correct' : 'answered-wrong');
+                    } else {
+                        span.classList.add('active');
+                    }
+                }
+                span.addEventListener('click', () => goToQuestion(i));
+                questionNav.appendChild(span);
+            });
+        }
+
+        // ============================================================
+        //  13. UPDATE STATS
+        // ============================================================
+        function updateStats() {
+            const total = currentQuestions.length;
+            const answered = Object.keys(answers).length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = Object.values(results).filter(v => v === false).length;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            progressText.textContent = `${answered}/${total}`;
+            correctCount.textContent = examMode ? '?' : correct;
+            wrongCount.textContent = examMode ? '?' : wrong;
+            scorePercent.textContent = examMode ? '?%' : pct + '%';
+            progressFill.style.width = total > 0 ? `${(answered/total)*100}%` : '0%';
+        }
+
+        // ============================================================
+        //  14. SHOW RESULT
+        // ============================================================
+        function showResult() {
+            const total = currentQuestions.length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = total - correct;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            finalScore.textContent = pct + '%';
+            finalCorrect.textContent = correct;
+            finalWrong.textContent = wrong;
+
+            questionPanel.classList.add('hidden');
+            resultPanel.classList.remove('hidden');
+            reviewPanel.classList.add('hidden');
+
+            saveProgress();
+        }
+
+        // ============================================================
+        //  15. REVIEW PANEL
+        // ============================================================
+        function renderReview(filter = 'all') {
+            reviewList.innerHTML = '';
+            let items = currentQuestions.map((q, i) => ({ q, i, answered: answers[i] !== undefined, correct: results[i] }));
+
+            if (filter === 'correct') items = items.filter(it => it.answered && it.correct);
+            else if (filter === 'wrong') items = items.filter(it => it.answered && !it.correct);
+            else if (filter === 'unanswered') items = items.filter(it => !it.answered);
+
+            if (items.length === 0) {
+                reviewList.innerHTML = '<p style="color:var(--text-secondary);padding:12px;">Tidak ada soal dalam kategori ini.</p>';
+                return;
+            }
+
+            items.forEach(({ q, i, answered, correct }) => {
+                const div = document.createElement('div');
+                div.className = 'review-item';
+                const num = document.createElement('span');
+                num.className = 'r-num';
+                num.textContent = i + 1;
+                const qText = document.createElement('span');
+                qText.className = 'r-q';
+                qText.textContent = q.question;
+                const ans = document.createElement('span');
+                ans.className = `r-answer ${answered ? (correct ? 'correct' : 'wrong') : ''}`;
+                if (answered) {
+                    const letter = getLetter(q.correct);
+                    ans.textContent = `✓ ${letter}. ${q.options[q.correct]}`;
+                } else {
+                    ans.textContent = '⏳ Belum dijawab';
+                }
+                div.appendChild(num);
+                div.appendChild(qText);
+                div.appendChild(ans);
+                reviewList.appendChild(div);
+            });
+        }
+
+        reviewToggleBtn.addEventListener('click', () => {
+            if (reviewPanel.classList.contains('hidden')) {
+                reviewPanel.classList.remove('hidden');
+                renderReview('all');
+            } else {
+                reviewPanel.classList.add('hidden');
+            }
+        });
+
+        closeReviewBtn.addEventListener('click', () => {
+            reviewPanel.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.review-filter .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.review-filter .btn').forEach(b => b.classList.remove('active-review-filter'));
+                btn.classList.add('active-review-filter');
+                renderReview(btn.dataset.filter);
+            });
+        });
+
+        // ============================================================
+        //  16. RESET & RETRY
+        // ============================================================
+        function resetAll() {
+            answers = {};
+            results = {};
+            currentQuestions = [];
+            currentIndex = 0;
+            setupPanel.classList.remove('hidden');
+            questionPanel.classList.add('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+            localStorage.removeItem('quizProgress_teori_organisasi');
+            updateStats();
+        }
+
+        resetBtn.addEventListener('click', resetAll);
+        resultResetBtn.addEventListener('click', resetAll);
+        restartFromQuestionBtn.addEventListener('click', () => {
+            if (confirm('Yakin ingin mengulang latihan dari awal? Progress akan direset.')) {
+                resetAll();
+            }
+        });
+
+        retryWrongBtn.addEventListener('click', () => {
+            const wrongIndices = Object.keys(results).filter(k => results[k] === false).map(Number);
+            if (wrongIndices.length === 0) {
+                alert('Tidak ada soal yang salah! 🎉');
+                return;
+            }
+            const wrongQuestions = wrongIndices.map(i => currentQuestions[i]);
+            currentQuestions = buildQuestions(wrongQuestions);
+            shuffle(currentQuestions);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+            resultPanel.classList.add('hidden');
+            questionPanel.classList.remove('hidden');
+            renderQuestion();
+            renderNav();
+            updateStats();
+        });
+
+        resultReviewBtn.addEventListener('click', () => {
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.remove('hidden');
+            renderReview('all');
+        });
+
+        // ============================================================
+        //  17. LOCAL STORAGE PERSISTENCE
+        // ============================================================
+        function saveProgress() {
+            try {
+                const data = {
+                    questions: currentQuestions.map(q => q.id),
+                    answers: answers,
+                    results: results,
+                    index: currentIndex,
+                    mode: mode,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem('quizProgress_teori_organisasi', JSON.stringify(data));
+            } catch (e) { /* ignore */ }
+        }
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem('quizProgress_teori_organisasi');
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (!data.questions || !data.answers) return false;
+                const ids = data.questions;
+                const valid = ids.every(id => MASTER_QUESTIONS.some(q => q.id === id));
+                if (!valid) return false;
+
+                const pool = ids.map(id => MASTER_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+                if (pool.length === 0) return false;
+
+                currentQuestions = buildQuestions(pool);
+                const orderMap = {};
+                data.questions.forEach((id, idx) => { orderMap[id] = idx; });
+                currentQuestions.sort((a, b) => (orderMap[a.id] || 0) - (orderMap[b.id] || 0));
+
+                answers = data.answers || {};
+                results = data.results || {};
+                currentIndex = Math.min(data.index || 0, currentQuestions.length - 1);
+
+                return true;
+            } catch (e) { return false; }
+        }
+
+        // ============================================================
+        //  18. INITIALIZATION
+        // ============================================================
+        function init() {
+            totalSoalDisplay.textContent = TOTAL;
+            renderSetupOptions();
+
+            const examCheck = document.createElement('div');
+            examCheck.style.marginTop = '12px';
+            examCheck.innerHTML = `
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+                    <input type="checkbox" id="examModeCheck" ${examMode?'checked':''}>
+                    🎯 Mode Ujian (hasil & pembahasan ditampilkan di akhir)
+                </label>
+            `;
+            setupPanel.querySelector('.setup-actions').before(examCheck);
+            document.getElementById('examModeCheck').addEventListener('change', function() {
+                examMode = this.checked;
+            });
+
+            const hasProgress = loadProgress();
+            if (hasProgress && currentQuestions.length > 0) {
+                setupPanel.classList.add('hidden');
+                questionPanel.classList.remove('hidden');
+                renderQuestion();
+                renderNav();
+                updateStats();
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered && Object.keys(answers).length > 0) {
+                    showResult();
+                }
+            } else {
+                resetAll();
+            }
+
+            startBtn.addEventListener('click', () => {
+                if (Object.keys(answers).length > 0) {
+                    if (!confirm('Latihan sedang berjalan. Mulai ulang?')) return;
+                }
+                startPractice();
+            });
+
+            document.querySelector('#modeTabs .btn[data-mode="all"]')?.click();
+        }
+
+        init();
+        console.log(`✅ ${TOTAL} soal Teori Organisasi berhasil dimuat.`);
+    </script>
+</body>
+</html>
